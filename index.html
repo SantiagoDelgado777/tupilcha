@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Pilcha - Catálogo de Ropa</title>
+    <style>
+        /* Variables de Diseño */
+        :root {
+            --bg-principal: #fdfdfd;
+            --texto-oscuro: #111111;
+            --texto-mutado: #666666;
+            --borde-color: #e5e5e5;
+            --marca-color: #1a365d; /* Azul noche elegante y corporativo */
+            --wsp-color: #25d366;
+            --fuente-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* Reset y Estilos Globales */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--fuente-base);
+            background-color: var(--bg-principal);
+            color: var(--texto-oscuro);
+            line-height: 1.5;
+            padding-bottom: 90px; /* Espacio para que la barra inferior no tape contenido */
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Barra de Anuncios Superior */
+        .top-bar {
+            background-color: var(--texto-oscuro);
+            color: white;
+            text-align: center;
+            padding: 8px 10px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* Header / Navegación */
+        .main-header {
+            border-bottom: 1px solid var(--borde-color);
+            position: sticky;
+            top: 0;
+            background-color: rgba(253, 253, 253, 0.95);
+            z-index: 100;
+            backdrop-filter: blur(4px);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 75px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--texto-oscuro);
+        }
+        
+        .logo span {
+            color: var(--marca-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-menu a {
+            transition: color 0.2s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--marca-color);
+        }
+
+        /* Hero Banner Principal */
+        .hero {
+            background-color: #f7fafc;
+            padding: 70px 0;
+            text-align: center;
+            border-bottom: 1px solid var(--borde-color);
+            margin-bottom: 45px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+            color: var(--texto-oscuro);
+        }
+
+        .hero h1 span {
+            color: var(--marca-color);
+            border-bottom: 3px solid var(--marca-color);
+        }
+
+        .hero p {
+            font-size: 15px;
+            color: var(--texto-mutado);
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        /* Sección Catálogo */
+        .catalog-section {
+            margin-bottom: 60px;
+        }
+
+        .catalog-title {
+            font-size: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--texto-oscuro);
+            display: inline-block;
+            font-weight: 700;
+        }
+
+        .grid-productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        /* Tarjeta de Producto */
+        .producto-card {
+            background: white;
+            border: 1px solid var(--borde-color);
+            border-radius: 6px;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .producto-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+        }
+
+        .img-container {
+            background-color: #f4f4f2;
+            aspect-ratio: 3/4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .prenda-placeholder {
+            width: 100%;
+            height: 100%;
+        }
+
+        .info-container {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .categoria {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--texto-mutado);
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .nombre-producto {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--texto-oscuro);
+            line-height: 1.3;
+        }
+
+        .precio {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--texto-oscuro);
+            margin-bottom: 16px;
+            margin-top: auto;
+        }
+
+        .btn-pedido {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: var(--texto-oscuro);
+            color: white;
+            padding: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            width: 100%;
+        }
+
+        .btn-pedido:hover {
+            background-color: var(--marca-color);
+        }
+
+        /* Barra Fija Inferior Floating CTA */
+        .footer-wsp {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--texto-oscuro);
+            color: white;
+            padding: 16px 0;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+            z-index: 999;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer-text {
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        .btn-wsp-global {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--wsp-color);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-wsp-global:hover {
+            transform: scale(1.03);
+            background-color: #20ba5a;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none; /* Ocultar menú en móvil para simular catálogo limpio */
+            }
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            .hero {
+                padding: 50px 0;
+            }
+            .hero h1 {
+                font-size: 26px;
+            }
+            .grid-productos {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra de Anuncios -->
+    <div class="top-bar">
+        ENVÍOS A TODO EL PAÍS — CONSULTAS MAYORISTAS Y MINORISTAS DIRECTO DE FÁBRICA
+    </div>
+
+    <!-- Header Principal -->
+    <header class="main-header">
+        <div class="container header-container">
+            <div class="logo">Tu Pilcha<span>.</span></div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#productos">Buzos</a></li>
+                    <li><a href="#productos">Remeras</a></li>
+                    <li><a href="#productos">Pantalones</a></li>
+                    <li><a href="#productos">Camperas</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Catálogo Digital <span>Tu Pilcha</span></h1>
+            <p>Elegí los modelos que más te gusten y hacé tu pedido al instante. Coordinamos la disponibilidad de talles, el pago y el envío directamente por WhatsApp.</p>
+        </div>
+    </section>
+
+    <!-- Contenedor del Catálogo -->
+    <main class="container catalog-section">
+        <h2 class="catalog-title" id="productos">Colección Temporada</h2>
+        
+        <div class="grid-productos">
+            
+            <!-- Producto 1: Buzo -->
+            <div class="producto-card">
+                <div class="img-container">
+                    <svg class="prenda-placeholder" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <rect width="100" height="100" fill="#eae8e4"/>
+                        <path d="M20 20 L40 15 L50 25 L60 15 L80 20 L85 45 L75 48 L72 85 L28 85 L25 48 L15 45 Z" fill="#1a365d"/>
+                        <text x="50" y="55" font-family="sans-serif" font-size="5" font-weight="bold" fill="#ffffff" text-anchor="middle">BUZO OVERSIZE</text>
+                    </svg>
+                </div>
+                <div class="info-container">
+                    <span class="categoria">Buzos</span>
+                    <h3 class="nombre-producto">Buzo Oversize Frisa Premium</h3>
+                    <div class="precio">$18.500</div>
+                    <a href="https://wa.me/5491150366025?text=Hola!%20Me%20interesa%20el%20Buzo%20Oversize%20Frisa%20Premium%20de%20Tu%20Pilcha" target="_blank" class="btn-pedido">
+                        Pedir por WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Producto 2: Remera -->
+            <div class="producto-card">
+                <div class="img-container">
+                    <svg class="prenda-placeholder" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <rect width="100" height="100" fill="#eae8e4"/>
+                        <path d="M20 20 L40 15 L50 25 L60 15 L80 20 L85 45 L75 48 L72 85 L28 85 L25 48 L15 45 Z" fill="#111111"/>
+                        <text x="50" y="55" font-family="sans-serif" font-size="5" font-weight="bold" fill="#ffffff" text-anchor="middle">REMERA BOX FIT</text>
+                    </svg>
+                </div>
+                <div class="info-container">
+                    <span class="categoria">Remeras</span>
+                    <h3 class="nombre-producto">Remera Algodón Peinado Box Fit</h3>
+                    <div class="precio">$11.200</div>
+                    <a href="https://wa.me/5491150366025?text=Hola!%20Me%20interesa%20la%20Remera%20Algod%C3%B3n%20Peinado%20Box%20Fit%20de%20Tu%20Pilcha" target="_blank" class="btn-pedido">
+                        Pedir por WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Producto 3: Pantalón -->
+            <div class="producto-card">
+                <div class="img-container">
+                    <svg class="prenda-placeholder" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <rect width="100" height="100" fill="#eae8e4"/>
+                        <path d="M25 15 L75 15 L75 85 L60 85 L55 45 L45 45 L40 85 L25 85 Z" fill="#3e4a3f"/>
+                        <text x="50" y="55" font-family="sans-serif" font-size="5" font-weight="bold" fill="#ffffff" text-anchor="middle">PANTALÓN CARGO</text>
+                    </svg>
+                </div>
+                <div class="info-container">
+                    <span class="categoria">Pantalones</span>
+                    <h3 class="nombre-producto">Pantalón Cargo Gabardina Reforzado</h3>
+                    <div class="precio">$23.000</div>
+                    <a href="https://wa.me/5491150366025?text=Hola!%20Me%20interesa%20el%20Pantal%C3%B3n%20Cargo%20Gabardina%20de%20Tu%20Pilcha" target="_blank" class="btn-pedido">
+                        Pedir por WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Producto 4: Campera -->
+            <div class="producto-card">
+                <div class="img-container">
+                    <svg class="prenda-placeholder" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <rect width="100" height="100" fill="#eae8e4"/>
+                        <path d="M20 20 L40 15 L50 25 L60 15 L80 20 L85 45 L75 48 L72 85 L28 85 L25 48 L15 45 Z" fill="#4a5568"/>
+                        <text x="50" y="55" font-family="sans-serif" font-size="5" font-weight="bold" fill="#ffffff" text-anchor="middle">CAMPERA TRACK</text>
+                    </svg>
+                </div>
+                <div class="info-container">
+                    <span class="categoria">Camperas</span>
+                    <h3 class="nombre-producto">Campera Deportiva Track Jacket</h3>
+                    <div class="precio">$27.500</div>
+                    <a href="https://wa.me/5491150366025?text=Hola!%20Me%20interesa%20la%20Campera%20Deportiva%20Track%20Jacket%20de%20Tu%20Pilcha" target="_blank" class="btn-pedido">
+                        Pedir por WhatsApp
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Barra Fija de Contacto Flotante Superior/Inferior -->
+    <div class="footer-wsp">
+        <div class="container footer-container">
+            <div class="footer-text">
+                <strong>¿Tenés dudas con alguna prenda o talle?</strong> Escribinos directo al soporte de fábrica.
+            </div>
+            <a href="https://wa.me/5491150366025?text=Hola!%20Estaba%20mirando%20el%20cat%C3%A1logo%20de%20Tu%20Pilcha%20y%20quer%C3%ADa%20hacerles%20una%20consulta%20general." target="_blank" class="btn-wsp-global">
+                <svg width="16" height="16" fill="white" viewBox="0 0 16 16" style="vertical-align: middle;">
+                    <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.69-4.98c-.202-.101-1.194-.588-1.378-.654-.185-.067-.32-.103-.454.101-.135.202-.52.654-.637.787-.119.135-.238.151-.44.05-2.003-.903-2.81-1.393-3.916-3.28-.292-.502-.01-.772.243-1.025.228-.228.502-.588.752-.882.252-.295.336-.503.503-.84.167-.337.084-.63-.042-.882-.125-.252-.454-1.092-.622-1.493-.164-.397-.33-.342-.454-.342h-.385c-.135 0-.353.05-.537.25-.185.202-.708.691-.708 1.684 0 .993.722 1.952.822 2.083.093.13 1.412 2.155 3.42 3.023.479.207.854.33 1.15.423.48.153.916.131 1.261.08.384-.057 1.194-.487 1.364-.957.17-.469.17-.872.119-.957-.05-.084-.185-.134-.388-.235z"/>
+                </svg>
+                Chatear por WhatsApp
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>
